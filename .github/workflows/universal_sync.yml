@@ -480,8 +480,6 @@ jobs:
       contents: write
     env:
       REPO_OWNER: ${{ github.repository_owner }}
-      CURRENT_REPO_NAME: ${{ env.CURRENT_REPO_NAME }}
-      PUBLIC_REPO: ${{ env.PUBLIC_REPO }}
       PRUNE_UNUSED_JS: ${{ github.event.inputs.prune_unused_js || 'false' }}
       PRUNE_UNUSED_RULESETS: ${{ github.event.inputs.prune_unused_rulesets || 'false' }}
     steps:
