@@ -906,9 +906,6 @@ DOMAIN-SUFFIX,meituan.net,DIRECT
 DOMAIN,fp-it.fengkongcloud.com,DIRECT
 DOMAIN,lbs.map.qq.com,DIRECT
 DOMAIN,ido.gepush.com,DIRECT
-# Poizon
-DOMAIN-SUFFIX,dewu.com,PROXY
-DOMAIN-SUFFIX,poizon.com,PROXY
 # Freshippo
 AND,((DOMAIN,acs-m.freshippo.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,QUIC)),REJECT
