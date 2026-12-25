@@ -575,6 +575,9 @@ DOMAIN-SUFFIX,pinduoduo.net,DIRECT
 DOMAIN-SUFFIX,yangkeduo.com,DIRECT
 DOMAIN-SUFFIX,pddpic.com,DIRECT
 DOMAIN-SUFFIX,pddugc.com,DIRECT
+# Spotify.Unlock
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
 # Taobao.AdBlock
 AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
@@ -938,9 +941,6 @@ DOMAIN,gg.meitu.com,REJECT,extended-matching
 DOMAIN,message.meitu.com,REJECT,extended-matching
 DOMAIN,tuiguang.meitu.com,REJECT,extended-matching
 DOMAIN,stat.meitudata.com,REJECT,extended-matching
-# Spotify.Unlock
-AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN,aet.spotify.com,REJECT
 
 [Host]
 # DNS
@@ -1174,6 +1174,10 @@ iosapps.itunes.apple.com = iosapps.itunes.apple.com.download.ks-cdn.com
 ^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject-dict
 # JD-Live
 ^https?://api\.m\.jd\.com/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) - reject
+# Spotify.Unlock
+^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/pendragon - reject
+^https://.*-spclient\.spotify\.com(:443)?/pam-view-service/ - reject
+^https://.*37i9dQZF1EYkqdzj48dyYq - reject
 # Taobao.AdBlock
 ^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790 - reject
 # wechatAppletGeneral
@@ -1241,10 +1245,6 @@ iosapps.itunes.apple.com = iosapps.itunes.apple.com.download.ks-cdn.com
 ^https?:\/\/app\.dewu\.com\/sns-act\/v1\/h5\/slidebar\/home - reject-dict
 # meitu-App
 ^https?:\/\/mea\.meitudata\.com\/kaiping - reject
-# Spotify.Unlock
-^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/pendragon - reject
-^https://.*-spclient\.spotify\.com(:443)?/pam-view-service/ - reject
-^https://.*37i9dQZF1EYkqdzj48dyYq - reject
 # wallstreetcn
 ^https?:\/\/api-one-wscn\.awtmt\.com\/apiv\d\/advertising\/ - reject
 ^https?:\/\/api\.wallstreetcn\.com\/apiv\d\/advertising\/ - reject
@@ -1335,6 +1335,8 @@ http-response-jq ^https?:\/\/.*yangjibao.com\/unify_ad '.data=null'
 ^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del J-E-H
 ^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del available-dictionary
 ^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del Available-Dictionary
+# Spotify.Unlock
+http-request ^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$ header-del if-none-match
 # Taobao.AdBlock
 http-request ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
 http-request ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-del available-dictionary
@@ -1359,8 +1361,6 @@ http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del available-dictionary
 http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del Available-Dictionary
 http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del x-zstd
 http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del X-Zstd
-# Spotify.Unlock
-http-request ^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$ header-del if-none-match
 
 [Map Local]
 # HTTPDNS.Block
@@ -1399,6 +1399,8 @@ http-request ^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" header="Content-Type:application/json"
 ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" header="Content-Type:application/json"
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" header="Content-Type:application/json"
+# Spotify.Unlock
+^https://(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)/gabo-receiver-service data-type=text data="" header="Cache-Control:no-cache|Content-Length:0"
 # tft
 ^https?:\/\/ams-cdn\.cdtft\.cn\/prod\/tft-ams data-type=json data="{}"
 # Taobao.AdBlock
@@ -1576,8 +1578,6 @@ mtop\.trip\.hotel\.recommend data-type=text data="{}" status-code=200 header="Co
 (?i)^https?:\/\/circle\.(xm)?seeyouyima\.com\/v\d\/article_recommend\? data-type=text data="" status-code=404
 (?i)^https?:\/\/common\.seeyouyima\.com\/v\d\/conf_list data-type=text data="" status-code=404
 (?i)^https?:\/\/config-service\.seeyouyima\.com\/api\/configs\/batch data-type=text data="" status-code=200
-# Spotify.Unlock
-^https://(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)/gabo-receiver-service data-type=text data="" header="Cache-Control:no-cache|Content-Length:0"
 
 [Script]
 # Railway12306
@@ -1600,6 +1600,11 @@ JDPure-H5 = type=http-response, pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com
 # PDDPure
 PDDPure-Settings = type=http-request, pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/Hey-sayiwanna/PDDPure/Hey-sayiwanna_PDDPure.v15.js, timeout=10
 PDDPure-Core = type=http-response, pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$), script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/Hey-sayiwanna/PDDPure/Hey-sayiwanna_PDDPure.v15.js, requires-body=true, max-size=2097152, script-update-interval=86400, timeout=8
+# Spotify.Unlock
+spotify-home = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/casita/v1/home/default/?(?:\?[^#]*)?$, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-home.js, requires-body=true, binary-body-mode=true, max-size=2097152
+spotify-search = type=http-response, pattern=^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-search.js, requires-body=true, binary-body-mode=true, max-size=2097152
+spotify-scroll = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/scrollsita/v[0-9]+/scroll/spotify:[^?#]+(?:\?[^#]*)?$, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-scroll.js, requires-body=true, binary-body-mode=true, max-size=2097152
+spotify-proto = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:bootstrap/v1/bootstrap|user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-proto.js, requires-body=true, binary-body-mode=true, max-size=2097152
 # Taobao.AdBlock
 taobao-non-home-feed-block = type=http-request, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend\/, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Taobao.AdBlock/codeberg_remove-ads.js, requires-body=true
 taobao-home = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Taobao.AdBlock/codeberg_remove-ads.js, requires-body=true, argument="hide_home_icon_bar={{{隐藏首页金刚区}}}&tab_hide_shangou={{{隐藏闪购频道}}}&tab_hide_guobu={{{隐藏国补频道}}}&tab_hide_double12={{{隐藏大促频道}}}&tab_hide_fliggy={{{隐藏飞猪频道}}}&tab_hide_chuanda={{{隐藏穿搭频道}}}&tab_hide_jujia={{{隐藏居家频道}}}&tab_hide_meishi={{{隐藏美食频道}}}&tab_hide_shuma={{{隐藏数码频道}}}&tab_hide_xinpin={{{隐藏新品频道}}}&tab_hide_yundong={{{隐藏运动频道}}}&tab_hide_meizhuang={{{隐藏美妆频道}}}&tab_hide_huwai={{{隐藏户外频道}}}&tab_hide_muying={{{隐藏母婴频道}}}&tab_hide_qiche={{{隐藏汽车频道}}}&tab_hide_yuanchandi={{{隐藏原产地频道}}}&tab_hide_shepin={{{隐藏奢品频道}}}&tab_hide_chaowan={{{隐藏潮玩频道}}}&mine_hide_coupon_card={{{隐藏我的页领券卡}}}"
@@ -1740,11 +1745,6 @@ Poizon = type=http-response, pattern=^https?:\/\/app\.dewu\.com\/(identify-disco
 盒马去广告 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.(?:render\.(?:querysinglepage|queryindexpage|querysearchpage|querymypage|querytabfeedstream|queryChannelPage|querychannelfeedstream|querynoshopbanner)|sg\.querysinglescene)\/, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/xingjiu29/Freshippo/xingjiu29_Freeshippo.js, requires-body=true, max-size=-1, timeout=15, argument="mine_hide_member_card={{{mine_hide_member_card}}}&mine_hide_saving_card={{{mine_hide_saving_card}}}&mine_hide_toolbar={{{mine_hide_toolbar}}}"
 # meitu-App
 meitu = type=http-response, pattern=^https?:\/\/((h5|api)\.xiuxiu|api-sub|api\.posters)\.meitu\.com\/.+\/(vip|user|h\d|center|home), script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/zirawell/meitu-App/zirawell_meitu.js, requires-body=true, max-size=0
-# Spotify.Unlock
-spotify-home = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/casita/v1/home/default/?(?:\?[^#]*)?$, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-home.js, requires-body=true, binary-body-mode=true, max-size=2097152
-spotify-search = type=http-response, pattern=^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-search.js, requires-body=true, binary-body-mode=true, max-size=2097152
-spotify-scroll = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/scrollsita/v[0-9]+/scroll/spotify:[^?#]+(?:\?[^#]*)?$, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-scroll.js, requires-body=true, binary-body-mode=true, max-size=2097152
-spotify-proto = type=http-response, pattern=^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:bootstrap/v1/bootstrap|user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$, script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/nekosayax/Spotify.Unlock/codeberg_spotify-proto.js, requires-body=true, binary-body-mode=true, max-size=2097152
 
 [MITM]
 hostname = %APPEND% *-spclient.wg.spotify.com, *.app-monitor.ele.me, *.googlevideo.com, *.httpdns.pro, *.mcdn.bilivideo.cn, *.uve.weibo.com, *.yangjibao.com, *spclient.spotify.com, 112.53.55.225, 119.29.29.98, 119.29.29.99, 139.199.240.84, acs-m.freshippo.com, acs.m.goofish.com, acs.m.taobao.com, ad.12306.cn, ad.mcloud.139.com, adservice.sigmob.cn, adtrack.qianwen.com, afd.baidu.com, ai.amap.com, ai.s.weibo.com, album-njs.yun.139.com, alsc-buy2.ele.me, alsc-config.ele.me, amap-aos-info-nogw.amap.com, amdc-sibling.alipay.com.cn, amdc.alipay.com, ams-cdn.cdtft.cn, anti-sdk-report.m.jd.com, apapia-sqk-weblogic.manmanbuy.com, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, api-ai.jd.com, api-one-wscn.awtmt.com, api-sub.meitu.com, api.biliapi.net, api.bilibili.com, api.live.bilibili.com, api.m.jd.com, api.pinduoduo.com, api.posters.meitu.com, api.udache.com, api.vc.bilibili.com, api.wallstcn.com, api.wallstreetcn.com, api.weibo.cn, api.xiuxiu.meitu.com, api.yangkeduo.com, api.ys7.com, apimobile.meituan.com, apm.app.coc.10086.cn, app-api.smzdm.com, app-monitor.ele.me, app.biliapi.com, app.biliapi.net, app.bilibili.com, app.dewu.com, appmsg.umetrip.com, article-api.smzdm.com, assistify.meituan.com, beta-api.m.jd.com, bid.adbiding.com, bid.buluken.com, biliverse.github.io, bkclient.umetrip.com.cn, buryingapi.xiaocantech.com, c.etoolads.cn, c.musicapp.migu.cn, c.tobidad.cn, cache.bydauto.com.cn, cactus.jd.com, capi.lkcoffee.com, capisk.lkcoffee.com, ccc-x.jd.com, cdn1.mbs.boc.cn, ci.rnote.com, ci.xiaohongshu.com, circle.seeyouyima.com, circle.xmseeyouyima.com, client.qunar.com, cltm.jd.com, cm.bilibili.com, cmkf.cmcc-cs.cn, color.jddj.com, common.diditaxi.com.cn, common.seeyouyima.com, conf.diditaxi.com.cn, config-service.seeyouyima.com, ct.xiaojukeji.com, cube.elemecdn.com, cy.cloud.ccb.com, daijia.kuaidadi.com, dc.sigmob.cn, ddpay.xiaojukeji.com, dev.coc.10086.cn, discardrp.umetrip.com, dns.jd.com, dp.im.weibo.cn, dsap.jd.com, e.jparking.cn, ecapi.lkcoffee.com, edith.rnote.com, edith.xiaohongshu.com, ele-jarvis.oss-cn-shanghai.aliyuncs.com, elemecdn.com, ex.m.jd.com, feedguess.meituan.com, freight.xiaojukeji.com, fuss10.elemecdn.com, g-acs.m.goofish.com, gab.122.gov.cn, grpc.biliapi.net, guide-acs.m.taobao.com, gw.xiaocantech.com, h.app.coc.10086.cn, h5.m.goofish.com, h5.smzdm.com, h5.xiuxiu.meitu.com, h5speed.m.jd.com, h5static.m.jd.com, haojia-api.smzdm.com, haojia-cdn.smzdm.com, haojia.m.smzdm.com, home.mi.com, home.umetrip.com, homefront.qunar.com, homepage-api.smzdm.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com, i.ys7.com, image1.ccb.com, imageadv.ccb.com, images.pinduoduo.com, in.m.jd.com, log-api.pangolin-sdk-toutiao-b.com, log-api.pangolin-sdk-toutiao.com, m.pinduoduo.net, m.weibo.cn, m5-zb.amap.com, m5.amap.com, manga.bilibili.com, manhattan.webapp.xiaojukeji.com, mapi.dianping.com, mapi.weibo.com, mapi.xiaojukeji.com, mars.jd.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, mbs.boc.cn, mea.meitudata.com, meal.2dfire.com, mi.gdt.qq.com, miniapp.qmai.cn, mllog.jd.com, mobile.12306.cn, mobile.yangkeduo.com, mop.meituan.com, mp.weixin.qq.com, mssdk.volces.com, mt-personalcenter.meituan.com, mtop.ele.me, new.vip.weibo.cn, nr-op.elemecdn.com, oss.umetrip.com, pan.baidu.com, perf-lite.m.jd.com, perf.m.jd.com, policy.jd.com, poplayer.template.alibaba.com, post.m.smzdm.com, pro.m.jd.com, qde.qunar.com, qianbao.smzdm.com, qimgs.qunarzz.com, rec.rnote.com, rec.xiaohongshu.com, res.coc.10086.cn, res.xiaojukeji.com, rms.meituan.com, rsc-api.ele.me, s-api.smzdm.com, s.youtube.com, s3.zdmimg.com, saturn.jd.com, sdk-api.beizi.biz, sdk-report.beizi.biz, sdkconf.adbiding.com, sdkconf.buluken.com, sdkmonitor.biz.weibo.com, security.wechat.com, sensorsdata.xiaocanapp.com, sgm-w.jd.com, sh.jd.com, shopping.ele.me, slugger.qunar.com, sns.umetrip.com, so.rnote.com, so.xiaohongshu.com, spamblocker-api.zeekstudio.com, spclient.wg.spotify.com, startup.umetrip.com, storage.360buyimg.com, storage.jd.com, sub.seeyouyima.com, sytgate.jslife.com.cn, t-dsp.pinduoduo.com, talos-transfer.jd.com, tkio-redirect.solar-engine.com, tm.sigmob.cn, tnc3-alisc1.zijieapi.com, tqt.weibo.cn, trade-acs.m.taobao.com, trade.ele.me, triangle.wearemanner.com, umehome.umetrip.com, umerp.umetrip.com, umerp.umetrip.com.cn, uranus.jd.com, user-api.smzdm.com, users.seeyouyima.com, v2.gdt.qq.com, video-dsp.pddpic.com, waimai-guide.ele.me, weatherkit.apple.com, web.xinyifm.cn, web2.realtech-inc.com, webapi.qmai.cn, webappcfg.paas.cmbchina.com, wechat-api-dj.mstand.cn, weibointl.api.weibo.cn, weixin110.qq.com, www.rnote.com, www.xiaohongshu.com, www.youtube.com, wx.10086.cn, wxa.wxs.qq.com, wximg.wxs.qq.com, wxsmw.wxs.qq.com, youtubei.googleapis.com, 113.46.225.*, 116.85.*, 117.51.168.*, 120.241.142.*, 120.241.143.*, 123.207.209.*, 162.14.157.*, api*.duolingo.cn, api*.duolingo.com, cn-hk-eq-*.bilivideo.com, cn-hk-eq-*.bilivideo.com:4483, ios-api-*.duolingo.cn, ios-api-*.duolingo.com, upos-*-mirrorakam.akamaized.net, upos-*-mirrorakam.akamaized.net:4483, upos-sz-mirror*.bilivideo.com, upos-sz-mirror*.bilivideo.com:4483
